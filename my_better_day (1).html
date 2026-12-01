@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7c8dc">
+<title>My Better Day 🌷</title>
+<style>
+:root{--pink:#e58bb1;--deep:#914765;--pale:#fff0f6;--bg:#fff8fb;--ink:#503747;--muted:#967d8a;--line:#f1dce6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff2f7,#fff9fb 320px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding:16px 14px 40px}
+main{max-width:650px;margin:auto}.hero{border-radius:25px;padding:22px;background:linear-gradient(130deg,#f8d7e6,#ffeef5);color:var(--deep);box-shadow:0 8px 25px #b66c8a18}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700}.hero h1{font-size:27px;margin:5px 0}.hero p{margin:0;font-size:13px}.flower{float:right;font-size:42px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0}.day{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 2px;color:var(--muted);font-weight:700;font-size:12px}.day.active{background:var(--pink);color:white;border-color:var(--pink)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px 0;box-shadow:0 5px 18px #9c55700a}.progress-head{display:flex;justify-content:space-between;align-items:center}.percent{font-size:25px;color:var(--deep);font-weight:800}.bar{height:10px;background:#f7e7ee;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#e58bb1,#bd6f99);border-radius:20px;transition:width .2s}.muted{color:var(--muted);font-size:12px}.group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.group-title{font-weight:750;font-size:15px}.time{font-size:11px;color:var(--muted);white-space:nowrap}.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f7edf1;font-size:14px;line-height:1.4}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--pink);flex-shrink:0;margin:0}.task span.done{text-decoration:line-through;opacity:.48}.section-label{font-size:17px;font-weight:800;margin:18px 2px 8px}.quote{background:var(--pale);color:var(--deep);padding:17px;border-radius:18px;text-align:center;font-size:13px;line-height:1.6}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.smallbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--deep);font-size:12px;font-weight:650}.install{background:var(--deep);color:#fff;border:0;border-radius:13px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><span class="flower">🌷</span><div class="eyebrow">YOUR LITTLE DAILY COMPANION</div><h1>My Better Day</h1><p>A little better, every single day. ♡</p><p id="date" style="margin-top:13px"></p></header>
+<nav class="days" aria-label="Pilih hari">
+<button class="day" data-day="Senin">Sen</button><button class="day" data-day="Selasa">Sel</button><button class="day" data-day="Rabu">Rab</button><button class="day" data-day="Kamis">Kam</button><button class="day" data-day="Jumat">Jum</button><button class="day" data-day="Sabtu">Sab</button><button class="day" data-day="Minggu">Min</button>
+</nav>
+<section class="panel">
+<div class="progress-head"><div><b>Daily progress ✨</b><div class="muted" id="count">0 kegiatan selesai</div></div><div class="percent" id="percent">0%</div></div>
+<div class="bar"><div class="fill" id="fill"></div></div><div class="muted" id="encourage">Pelan-pelan, setiap langkah kecil tetap berarti. ♡</div>
+</section>
+<div class="section-label">My daily checklist 🌸</div>
+<div id="groups"></div>
+<section class="panel"><div class="group-title">💗 Weekly reminder</div><div class="muted" style="margin:4px 0 5px">Kebiasaan baik untuk diriku sendiri</div><div id="extras"></div></section>
+<div class="quote"><div style="font-size:25px">🩷</div><b>Dear me,</b><br>Kamu tidak harus sempurna. Kamu hanya perlu terus mencoba. Jangan menyerah sama diri sendiri, ya!</div>
+<div class="actions"><span class="muted" id="saved">Progress tersimpan otomatis di perangkat ini.</span><button class="smallbtn" id="reset">Reset hari ini ↻</button></div>
+<button class="install" id="install" hidden>Tambahkan ke layar utama</button>
+<p class="notice">Catatan: centang tersimpan di browser/perangkat ini. Jadwal sholat mengikuti waktu setempat; sesuaikan dengan azan di daerahmu. Jika browser menawarkan menu “Tambahkan ke layar utama”, kamu bisa membuat pintasan aplikasi.</p>
+</main>
+<script>
+const schedule={
+weekday:[
+['🌅','Bangun tidur','05.00–05.30',['Bangun dan berdoa','Rapikan tempat tidur','Minum air putih','Tidak langsung membuka HP']],
+['🤍','Ibadah pagi','05.30–06.00',['Sholat Subuh','Dzikir pagi','Baca Al-Qur’an 1–2 halaman','Berdoa untuk hari ini']],
+['🧴','Persiapan sekolah','06.00–06.30',['Mandi pagi','Sikat gigi dan skincare sederhana','Memakai seragam','Sarapan pagi','Periksa buku dan perlengkapan']],
+['🎒','Berangkat sekolah','06.30–07.00',['Berpamitan dan meminta doa orang tua','Berdoa sebelum bepergian','Berangkat sekolah tepat waktu']],
+['📚','Kegiatan sekolah','07.00–12.00',['Belajar dengan sungguh-sungguh','Mendengarkan guru','Tidak menunda tugas','Menjaga perkataan dan sikap','Sholat Dhuha jika memungkinkan','Sholat Dzuhur saat waktunya']],
+['🏡','Pulang sekolah','12.00–15.00',['Pulang dengan hati-hati','Mengucapkan salam saat sampai rumah','Ganti baju dan cuci kaki','Makan siang','Sholat Ashar saat waktunya','Istirahat sebentar']],
+['🌷','Waktu produktif','15.00–17.30',['Mengerjakan PR atau belajar','Membantu pekerjaan rumah','Olahraga ringan atau jalan santai','Mandi sore','Mengurangi waktu bermain HP']],
+['🕌','Ibadah sore','17.30–19.00',['Dzikir petang','Sholat Maghrib','Baca Al-Qur’an','Sholat Isya saat waktunya']],
+['📝','Waktu untuk diri sendiri','19.00–20.30',['Makan malam','Mengulang pelajaran','Menyiapkan perlengkapan sekolah besok','Waktu bersama keluarga']],
+['🌙','Persiapan tidur','20.30–21.00',['Membersihkan wajah dan sikat gigi','Evaluasi kegiatan hari ini','Berdoa sebelum tidur','Jauhkan HP dari tempat tidur','Tidur maksimal pukul 21.00']]
+],
+weekend:[
+['🌅','Bangun dengan tenang','05.00–06.00',['Bangun dan berdoa','Rapikan tempat tidur','Minum air putih','Tidak langsung membuka HP']],
+['🤍','Ibadah pagi','Sesuai waktu Subuh',['Sholat Subuh','Dzikir pagi','Baca Al-Qur’an 1–2 halaman','Berdoa untuk hari ini']],
+['🧺','Rapikan diri dan kamar','06.00–08.00',['Mandi pagi dan sikat gigi','Skincare sederhana','Sarapan pagi','Merapikan kamar dan tempat tidur','Membantu pekerjaan rumah']],
+['📖','Waktu belajar dan berkembang','08.00–10.00',['Membaca buku atau belajar hal baru','Menyelesaikan tugas sekolah jika ada','Merapikan catatan dan jadwal minggu depan']],
+['🌿','Waktu aktif','10.00–12.00',['Olahraga ringan atau jalan santai','Membantu keluarga','Melakukan hobi yang positif']],
+['🕌','Siang dan istirahat','12.00–15.00',['Sholat Dzuhur saat waktunya','Makan siang','Istirahat secukupnya','Sholat Ashar saat waktunya']],
+['🎨','Waktu untuk diri sendiri','15.00–17.30',['Melakukan hobi atau kegiatan kreatif','Membantu pekerjaan rumah','Mandi sore','Kurangi waktu bermain HP']],
+['🌇','Ibadah sore','Menjelang malam',['Dzikir petang','Sholat Maghrib','Baca Al-Qur’an','Sholat Isya saat waktunya']],
+['💗','Waktu keluarga','19.00–20.30',['Makan malam','Mengobrol atau menghabiskan waktu bersama keluarga','Menyiapkan kebutuhan untuk besok']],
+['🌙','Persiapan tidur','20.30–21.00',['Membersihkan wajah dan sikat gigi','Evaluasi hari ini','Berdoa sebelum tidur','Jauhkan HP dari tempat tidur','Tidur maksimal pukul 21.00']]
+]};
+const extras=['Tidak mencari konten yang memicu kebiasaan buruk','Tidak menyendiri terlalu lama saat merasa hampa','Mengurangi waktu bermain HP','Melakukan satu hal yang membuatku bahagia','Menghargai diri sendiri meskipun hari belum sempurna'];
+const days=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];let selected=days[(new Date().getDay()+6)%7];let data={};
+try{data=JSON.parse(localStorage.getItem('myBetterDay_v1')||'{}')||{}}catch(e){}
+const weekKey=()=>{const d=new Date(),x=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil((((d-x)/86400000)+x.getDay()+1)/7)};
+const key=(g,i)=>weekKey()+'|'+selected+'|'+g+'|'+i;
+const groups=document.getElementById('groups'),extrasEl=document.getElementById('extras');
+function build(){
+groups.innerHTML='';extrasEl.innerHTML='';
+const arr=selected==='Sabtu'||selected==='Minggu'?schedule.weekend:schedule.weekday;
+arr.forEach((g,gi)=>{const box=document.createElement('section');box.className='panel';const head=document.createElement('div');head.className='group-head';head.innerHTML='<div class="group-title">'+g[0]+' '+g[1]+'</div><div class="time">'+g[2]+'</div>';box.append(head);
+g[3].forEach((item,i)=>{const label=document.createElement('label');label.className='task';const cb=document.createElement('input');cb.type='checkbox';const span=document.createElement('span');span.textContent=item;cb.checked=!!data[key(gi,i)];span.classList.toggle('done',cb.checked);cb.addEventListener('change',()=>{data[key(gi,i)]=cb.checked;save();render()});label.append(cb,span);box.append(label)});groups.append(box)});
+extras.forEach((item,i)=>{const label=document.createElement('label');label.className='task';const cb=document.createElement('input');cb.type='checkbox';const span=document.createElement('span');span.textContent=item;cb.checked=!!data[key('extra',i)];span.classList.toggle('done',cb.checked);cb.addEventListener('change',()=>{data[key('extra',i)]=cb.checked;save();render()});label.append(cb,span);extrasEl.append(label)});
+}
+function save(){try{localStorage.setItem('myBetterDay_v1',JSON.stringify(data));document.getElementById('saved').textContent='✓ Tersimpan otomatis di perangkat ini'}catch(e){document.getElementById('saved').textContent='Penyimpanan browser tidak tersedia'}}
+function render(){document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',b.dataset.day===selected));const all=[...groups.querySelectorAll('input'),...extrasEl.querySelectorAll('input')],done=all.filter(x=>x.checked).length,p=Math.round(done/Math.max(all.length,1)*100);document.getElementById('count').textContent=done+' dari '+all.length+' kegiatan selesai';document.getElementById('percent').textContent=p+'%';document.getElementById('fill').style.width=p+'%';document.getElementById('encourage').textContent=p===100?'MasyaAllah! Semua checklist hari ini selesai! 🌷':p>=50?'Kamu sudah melakukan hal hebat hari ini. Lanjutkan! 💗':'Pelan-pelan, setiap langkah kecil tetap berarti. ♡'}
+document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.day;build();render()}));
+document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Hapus centang untuk '+selected+' minggu ini?'))return;const prefix=weekKey()+'|'+selected+'|';Object.keys(data).forEach(k=>{if(k.startsWith(prefix))delete data[k]});save();build();render()});
+document.getElementById('date').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+build();render();
+</script>
+</body></html>
